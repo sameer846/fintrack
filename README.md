@@ -101,9 +101,7 @@ revolves around is the *transaction frame* returned by `load_transactions`.
 ```python
 import fintrack
 
-frame = fintrack.default_categorizer().apply(
-    fintrack.load_transactions("my-statement.csv")
-)
+frame = fintrack.default_categorizer().apply(fintrack.load_transactions("my-statement.csv"))
 
 # Where does the money go?
 print(fintrack.category_summary(frame).round(2))
@@ -115,7 +113,7 @@ for payment in fintrack.RecurringDetector().detect(frame):
 # What will the balance look like in three months?
 model = fintrack.RecurringAwareForecaster(starting_balance=1200.0).fit(frame)
 print(model.predict(90).iloc[-1])
-print(model.upcoming(30))          # standing orders due in the next 30 days
+print(model.upcoming(30))  # standing orders due in the next 30 days
 
 # What should I change?
 advisor = fintrack.Advisor()
