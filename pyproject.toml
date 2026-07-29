@@ -38,6 +38,8 @@ packages = ["src/fintrack"]
 line-length = 100
 target-version = "py312"
 src = ["src", "tests"]
+# The course notebooks are teaching material, not part of this project.
+extend-exclude = ["*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "D"]
