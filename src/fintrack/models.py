@@ -61,8 +61,8 @@ class Cadence(StrEnum):
 
     @property
     def per_year(self) -> float:
-        """How many times this cadence occurs in a year."""
-        return 365.25 / self.days
+        """How many times this cadence occurs in a calendar year."""
+        return _CADENCE_PER_YEAR[self]
 
     @classmethod
     def from_days(cls, days: float, tolerance: float = 0.30) -> Cadence | None:
@@ -87,6 +87,15 @@ _CADENCE_DAYS: dict[Cadence, int] = {
     Cadence.MONTHLY: 30,
     Cadence.QUARTERLY: 91,
     Cadence.YEARLY: 365,
+}
+
+#: Occurrences per calendar year, exact for the calendar-anchored cadences.
+_CADENCE_PER_YEAR: dict[Cadence, float] = {
+    Cadence.WEEKLY: 365.25 / 7,
+    Cadence.BIWEEKLY: 365.25 / 14,
+    Cadence.MONTHLY: 12.0,
+    Cadence.QUARTERLY: 4.0,
+    Cadence.YEARLY: 1.0,
 }
 
 
